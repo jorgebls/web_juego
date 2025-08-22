@@ -1,13 +1,13 @@
 :root{
-  --bg:#0f172a;           /* slate-900 */
-  --panel:#111827;        /* gray-900 */
-  --panel-2:#1f2937;      /* gray-800 */
-  --text:#e5e7eb;         /* gray-200 */
-  --muted:#94a3b8;        /* slate-400 */
-  --accent:#22c55e;       /* green-500 */
-  --accent-2:#60a5fa;     /* blue-400 */
-  --danger:#ef4444;       /* red-500 */
-  --warn:#f59e0b;         /* amber-500 */
+  --bg:#0f172a;          
+  --panel:#111827;       
+  --panel-2:#1f2937;      
+  --text:#e5e7eb;        
+  --muted:#94a3b8;        
+  --accent:#22c55e;      
+  --accent-2:#60a5fa;     
+  --danger:#ef4444;      
+  --warn:#f59e0b;         
   --shadow: 0 10px 30px rgba(0,0,0,.35);
   --radius: 18px;
 }
@@ -46,7 +46,6 @@ button:active{transform:translateY(1px)}
 button[disabled]{filter:grayscale(1) brightness(.8); cursor:not-allowed}
 .reset{background:transparent; color:var(--muted); border:1px dashed rgba(255,255,255,.15)}
 
-/* ====== CIELO Y NAVES ====== */
 .sky{
   position:relative;
   height:220px;
@@ -84,7 +83,6 @@ button[disabled]{filter:grayscale(1) brightness(.8); cursor:not-allowed}
 @keyframes flame{ 0%{ transform:scale(.9) } 50%{ transform:scale(1.15)} 100%{ transform:scale(.9)} }
 @keyframes floatY{ 0%{ transform:translateY(-52%)} 100%{ transform:translateY(-48%)} }
 
-/* Disparo */
 .laser{
   position:absolute; width:16px; height:4px; border-radius:999px;
   background: linear-gradient(90deg, #fff, #ff4545);
@@ -94,7 +92,6 @@ button[disabled]{filter:grayscale(1) brightness(.8); cursor:not-allowed}
   z-index:10;
 }
 
-/* Impacto nave */
 .ship.hit{
   animation: shake .35s linear;
 }

@@ -1,6 +1,5 @@
-// ⚡ Lógica JS básica, sin librerías
-const $ = (sel) => document.querySelector(sel);
 
+const $ = (sel) => document.querySelector(sel);
 const state = {
   maxHP: 100,
   p1: { name: 'Jugador 1', hp: 100 },

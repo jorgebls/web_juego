@@ -11,8 +11,6 @@
     <header>
       <div class="title">⚔️ Duelo por Turnos</div>
     </header>
-
-    <!-- Configuración inicial -->
     <section class="card setup" id="setup">
       <div>
         <label for="p1">Nombre Jugador 1</label>
@@ -27,10 +25,8 @@
         <button id="reset" class="reset" title="Reiniciar todo">Reiniciar</button>
       </div>
     </section>
-        <!-- Cielo con naves -->
         <section class="sky" id="sky" aria-hidden="false">
           <div id="ship1" class="ship left" aria-label="Nave del Jugador 1" title="Nave Jugador 1">
-            <!-- Sencilla nave SVG -->
             <svg viewBox="0 0 120 60" role="img" aria-label="Nave 1">
               <defs>
                 <linearGradient id="hull1" x1="0" x2="1">
@@ -63,7 +59,6 @@
           </div>
         </section>
 
-    <!-- Arena de combate -->
     <section class="arena" aria-live="polite" aria-atomic="true">
       <article class="player" id="pl1" aria-label="Panel Jugador 1">
         <span class="badge-turno">TU TURNO</span>
@@ -100,7 +95,6 @@
     </section>
   </div>
 
-  <!-- Modal de ganador -->
   <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="winnerTxt">
     <div class="modal">
       <div class="winner" id="winnerTxt">—</div>
