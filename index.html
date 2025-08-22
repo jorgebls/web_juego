@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Duelo por Turnos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="title">⚔️ Duelo por Turnos</div>
+    </header>
+
+    <!-- Configuración inicial -->
+    <section class="card setup" id="setup">
+      <div>
+        <label for="p1">Nombre Jugador 1</label>
+        <input id="p1" type="text" placeholder="Jugador 1" />
+      </div>
+      <div>
+        <label for="p2">Nombre Jugador 2</label>
+        <input id="p2" type="text" placeholder="Jugador 2" />
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button id="start">Iniciar partida</button>
+        <button id="reset" class="reset" title="Reiniciar todo">Reiniciar</button>
+      </div>
+    </section>
+        <!-- Cielo con naves -->
+        <section class="sky" id="sky" aria-hidden="false">
+          <div id="ship1" class="ship left" aria-label="Nave del Jugador 1" title="Nave Jugador 1">
+            <!-- Sencilla nave SVG -->
+            <svg viewBox="0 0 120 60" role="img" aria-label="Nave 1">
+              <defs>
+                <linearGradient id="hull1" x1="0" x2="1">
+                  <stop offset="0" stop-color="#60a5fa"/>
+                  <stop offset="1" stop-color="#22c55e"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="50" cy="30" rx="42" ry="20" fill="url(#hull1)" />
+              <polygon points="92,30 118,25 118,35" fill="#93c5fd"/>
+              <circle cx="40" cy="28" r="8" fill="#e5e7eb"/>
+              <rect x="8" y="26" width="10" height="8" rx="3" fill="#f59e0b"/>
+            </svg>
+            <div class="flame"></div>
+          </div>
+    
+          <div id="ship2" class="ship right" aria-label="Nave del Jugador 2" title="Nave Jugador 2">
+            <svg viewBox="0 0 120 60" role="img" aria-label="Nave 2">
+              <defs>
+                <linearGradient id="hull2" x1="0" x2="1">
+                  <stop offset="0" stop-color="#f472b6"/>
+                  <stop offset="1" stop-color="#60a5fa"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="50" cy="30" rx="42" ry="20" fill="url(#hull2)" />
+              <polygon points="92,30 118,25 118,35" fill="#fca5a5"/>
+              <circle cx="40" cy="28" r="8" fill="#e5e7eb"/>
+              <rect x="8" y="26" width="10" height="8" rx="3" fill="#f59e0b"/>
+            </svg>
+            <div class="flame"></div>
+          </div>
+        </section>
+
+    <!-- Arena de combate -->
+    <section class="arena" aria-live="polite" aria-atomic="true">
+      <article class="player" id="pl1" aria-label="Panel Jugador 1">
+        <span class="badge-turno">TU TURNO</span>
+        <div class="names">
+          <div class="name" id="name1">Jugador 1</div>
+          <div class="stat"><span class="hpnum" id="hp1num">100</span> HP</div>
+        </div>
+        <div class="hpbar" aria-label="Vida jugador 1">
+          <div class="hpfill" id="hp1" style="width:100%"></div>
+        </div>
+        <div class="actions">
+          <button id="atk1" class="attack" disabled>Atacar ➜</button>
+        </div>
+      </article>
+
+      <article class="player" id="pl2" aria-label="Panel Jugador 2">
+        <span class="badge-turno">TU TURNO</span>
+        <div class="names">
+          <div class="name" id="name2">Jugador 2</div>
+          <div class="stat"><span class="hpnum" id="hp2num">100</span> HP</div>
+        </div>
+        <div class="hpbar" aria-label="Vida jugador 2">
+          <div class="hpfill" id="hp2" style="width:100%"></div>
+        </div>
+        <div class="actions">
+          <button id="atk2" class="attack" disabled>Atacar ➜</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="log" id="log" aria-live="polite" aria-atomic="false">
+      <h3>Registro de combate</h3>
+      <div id="loglines"></div>
+    </section>
+  </div>
+
+  <!-- Modal de ganador -->
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="winnerTxt">
+    <div class="modal">
+      <div class="winner" id="winnerTxt">—</div>
+      <div class="sub">La vida del oponente llegó a 0. ¡GG!</div>
+      <div style="margin-top:16px; display:flex; gap:8px; justify-content:center">
+        <button id="playAgain">Jugar de nuevo</button>
+        <button id="hardReset" class="reset">Cambiar nombres</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
